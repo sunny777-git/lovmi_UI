@@ -1,0 +1,24 @@
+"use client";
+import Link from "next/link";
+import { useState } from "react";
+import { UserRound, Package, MapPin, Headphones, Wallet, ChevronRight, CheckCircle2, XCircle, MoreVertical, LogOut, ArrowLeft, ShieldCheck } from "lucide-react";
+const orders = [
+ {id:"GB-1026",status:"Order delivered",date:"10 Dec 2026, 01:49 pm",amount:200,delivered:true,items:["🌾","🥬","🥒","🍅","🧄","🫛","🥦","🥜"]},
+ {id:"GB-1021",status:"Order cancelled",date:"10 Dec 2026, 01:23 pm",amount:221,delivered:false,items:["🥬","🍅","🧄","🥗","🫛","🥦","🥒","🥜","🌶️"]},
+ {id:"GB-1014",status:"Order delivered",date:"5 Dec 2026, 09:52 am",amount:244,delivered:true,items:["🍚","🌽","🫘","🥗","🧅","🌿","🥒"]}
+];
+const menu=[{label:"Orders",icon:Package,key:"orders"},{label:"Customer Support",icon:Headphones,key:"support"},{label:"Saved Addresses",icon:MapPin,key:"addresses"},{label:"Profile",icon:UserRound,key:"profile"}];
+export default function AccountPage(){
+ const [active,setActive]=useState("orders"); const [showMenu,setShowMenu]=useState<string|null>(null);
+ return <main className="account-shell"><div className="account-breadcrumb"><Link href="/">Home</Link><span>/</span><span>My account</span></div><div className="account-layout">
+ <aside className="account-sidebar"><div className="account-user"><div className="account-avatar"><UserRound size={34}/></div><div><h1>Welcome back!</h1><p>GreenBasket member</p></div></div>
+ <div className="wallet-card"><div className="wallet-title"><span className="wallet-icon"><Wallet size={18}/></span><b>GreenBasket Cash &amp; Gift Card</b><ChevronRight size={19}/></div><div className="wallet-bottom"><span>Available balance <b>₹0</b></span><button onClick={()=>alert("Wallet top-up will be available soon.")}>Add balance</button></div></div>
+ <nav className="account-menu" aria-label="Account navigation">{menu.map(({label,icon:Icon,key})=><button key={key} className={active===key?"active":""} onClick={()=>{setActive(key);setShowMenu(null)}}><Icon size={21}/><span>{label}</span><ChevronRight className="menu-chevron" size={17}/></button>)}</nav>
+ <button className="logout-button" onClick={()=>alert("You are using the GreenBasket demo account.")}><LogOut size={17}/> Log out</button><div className="sidebar-brand">green<span>basket</span></div></aside>
+ <section className="account-content"><div className="account-content-head"><Link href="/" className="account-back"><ArrowLeft size={20}/></Link><h2>{active==="orders"?"Your orders":menu.find(x=>x.key===active)?.label}</h2><span className="account-secure"><ShieldCheck size={16}/> Secure account</span></div>
+ {active==="orders"&&<div className="orders-list">{orders.map(order=><article className="order-card" key={order.id}><div className="order-card-top"><div><h3>{order.status} {order.delivered?<CheckCircle2 className="status-ok" size={18}/>:<XCircle className="status-cancel" size={18}/>}</h3><p>Placed on {order.date}</p></div><div className="order-price">₹{order.amount}<ChevronRight size={18}/><button aria-label="More order options" onClick={()=>setShowMenu(showMenu===order.id?null:order.id)}><MoreVertical size={17}/></button></div>{showMenu===order.id&&<div className="order-popover"><span>Order ID: {order.id}</span><span>{order.delivered?"Delivered successfully":"Cancelled"}</span></div>}</div><div className="order-products">{order.items.map((item,i)=><div className="order-product-thumb" key={i}>{item}</div>)}</div><div className="order-actions">{order.delivered&&<button className="rate-order" onClick={()=>alert("Order ratings are coming soon.")}>Rate order</button>}<button className="order-again" onClick={()=>alert("Reordering will be available soon.")}>Order again</button></div></article>)}</div>}
+ {active==="profile"&&<div className="account-panel"><h3>Personal information</h3><p>Manage the details associated with your account.</p><div className="profile-fields"><label>Full name<input defaultValue="GreenBasket Customer"/></label><label>Mobile number<input defaultValue="+91 00000 00000"/></label><label>Email address<input placeholder="Add your email address"/></label></div><button className="account-primary" onClick={()=>alert("Profile editing will be available soon.")}>Save changes</button></div>}
+ {active==="addresses"&&<div className="account-panel empty-account"><MapPin size={34}/><h3>Your saved addresses</h3><p>Add an address to make checkout quicker.</p><button className="account-primary" onClick={()=>alert("Address management will be available soon.")}>Add new address</button></div>}
+ {active==="support"&&<div className="account-panel empty-account"><Headphones size={34}/><h3>How can we help?</h3><p>Our support team is here to help with your orders and account.</p><button className="account-primary" onClick={()=>alert("Customer support will be available soon.")}>Contact support</button></div>}
+ </section></div></main>;
+}

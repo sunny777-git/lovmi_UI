@@ -1,0 +1,4 @@
+import Link from "next/link";
+import { products } from "@/lib/products";
+import { ProductCard } from "@/components/product-card";
+export default function SearchPage({searchParams}:{searchParams:{q?:string}}){const q=(searchParams.q||'').toLowerCase();const found=products.filter(p=>(p.name+' '+p.brand+' '+p.category).toLowerCase().includes(q));return <main className="page-wrap"><div className="crumb"><Link href="/">Home</Link> / Search</div><h1 className="page-title">Search results</h1><p className="page-sub">{q?`Showing matches for “${q}”`:'Try searching for something fresh.'}</p><div className="listing-grid">{found.map(p=><ProductCard key={p.id} product={p}/>)}</div>{!found.length&&<div className="empty"><span>🔎</span><h2>No matches found</h2><p>Try another product or browse all categories.</p><Link href="/category/all" className="btn btn-dark">Browse products</Link></div>}</main>}
